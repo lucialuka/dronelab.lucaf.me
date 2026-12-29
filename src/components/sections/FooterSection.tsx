@@ -61,7 +61,7 @@ export function FooterSection({
 
             <p className="font-sans text-[0.92rem] leading-[1.55] text-ink-muted">
               Project page ·{' '}
-              <span className="text-ink-secondary">lucaf.me/DroneLab</span>
+              <span className="text-ink-secondary">dronelab.lucaf.me</span>
               <span aria-hidden="true" className="mx-2">
                 |
               </span>

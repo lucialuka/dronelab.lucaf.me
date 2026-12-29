@@ -1,5 +1,5 @@
 export const STUDIO_URL = 'https://dronelab-web.lucaf.me/'
-export const PROJECT_URL = 'https://lucaf.me/DroneLab/'
+export const PROJECT_URL = 'https://dronelab.lucaf.me/'
 export const REPO_URL = 'https://github.com/lucialuka/DroneLab'
 
 export interface ShowcaseItem {
