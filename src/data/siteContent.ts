@@ -32,7 +32,7 @@ export const SHOWCASE_ITEMS: ShowcaseItem[] = [
     id: 'globe',
     label: 'Globe',
     title: '3D Earth Picker',
-    caption: 'Real terrain · GMRT bathymetry · seasonal currents',
+    caption: 'Solid buildings · Marine surveys · Seasonal currents',
     src: 'assets/studio-globe.png',
     alt: 'DroneLab 3D interactive Earth globe highlighting real-world flying and marine survey locations.',
   },
@@ -47,16 +47,16 @@ export const SHOWCASE_ITEMS: ShowcaseItem[] = [
   {
     id: 'seafloor',
     label: 'Seafloor',
-    title: 'Monterey Canyon',
-    caption: 'GMRT 50 m multibeam · 3.2 km cutaway',
-    src: 'assets/monterey-seafloor.png',
-    alt: 'Monterey Submarine Canyon in DroneLab Seafloor cutaway view with measured bathymetry, depth scale, and sea-level outline.',
+    title: 'Monterey Canyon Head',
+    caption: 'USGS and CSUMB multibeam · 1.4 km cutaway',
+    src: 'assets/monterey-canyon-head.png',
+    alt: 'Monterey Canyon Head in DroneLab Seafloor cutaway view with measured bathymetry, depth scale, and sea-level outline.',
   },
   {
     id: 'analytics',
     label: 'Analytics',
     title: 'Datasets & Curves',
-    caption: 'Reward curves · JSONL / Parquet / LeRobot / ONNX',
+    caption: 'Live reward curves · Datasets · Deployment bundles',
     src: 'assets/studio-analytics.png',
     alt: 'DroneLab analytics workspace displaying live reinforcement learning reward curves and dataset inspection tools.',
   },
@@ -72,7 +72,7 @@ export const METRICS: MetricItem[] = [
   { value: '104', label: 'Robots', detail: '57 families' },
   { value: '36', label: '3D Meshes', detail: 'Meter-scale GLB' },
   { value: '15', label: 'Marine', detail: '6 USV · 9 UUV' },
-  { value: '8', label: 'Arenas', detail: '+ 3D Real Earth' },
+  { value: '2 m', label: 'USGS Survey', detail: 'Monterey Canyon Head' },
   { value: '4', label: 'RL Algos', detail: 'PPO · SAC · TD3 · BC' },
   { value: '240 Hz', label: 'Physics', detail: '6-DoF RK4' },
 ]
@@ -91,28 +91,28 @@ export const CAPABILITIES: CapabilityItem[] = [
     id: 'airframe-studio',
     title: 'Airframe Studio',
     tagline: 'Edit parts in 3D or import CAD.',
-    specs: ['104 designs', 'URDF / SDF / MJCF', 'STEP / USD', 'PX4 .param'],
+    specs: ['104 designs', 'Air / land / marine filters', 'Motor count', 'CAD import'],
     imageSrc: 'assets/studio-device.png',
   },
   {
     id: 'real-world-playgrounds',
     title: 'Real-World Earth',
     tagline: 'Drop pins onto real terrain and weather.',
-    specs: ['8 arenas', '3D GIS tiles', 'Shared heightfield', 'Solar + wind'],
+    specs: ['Solid roofs & courtyards', '3D GIS tiles', 'Shared heightfield', 'Solar + wind'],
     imageSrc: 'assets/studio-globe.png',
   },
   {
     id: 'marine-surveys',
     title: 'Monterey Bathymetry',
     tagline: 'Surface craft, ROVs, AUVs, and gliders.',
-    specs: ['15 marine craft', 'GMRT 50 m', 'NOAA drifters', 'Seafloor view'],
-    imageSrc: 'assets/monterey-seafloor.png',
+    specs: ['15 marine craft', 'USGS & GMRT surveys', 'NOAA drifters', 'Seafloor view'],
+    imageSrc: 'assets/monterey-canyon-head.png',
   },
   {
     id: 'rl-training',
     title: 'Online RL & Export',
-    tagline: 'Train policies locally or over SSH.',
-    specs: ['PPO · SAC · TD3', 'BC / DAgger', 'SSH workers', 'LeRobot / ONNX'],
+    tagline: 'Check datasets during training and export for your vehicle.',
+    specs: ['PPO · SAC · TD3', 'BC / DAgger', 'SSH workers', 'ONNX deployment ZIP'],
     imageSrc: 'assets/studio-analytics.png',
   },
   {
@@ -180,10 +180,10 @@ export const ARCHITECTURE_NODES: ArchitectureNode[] = [
   {
     id: 'gis',
     label: 'World & GIS',
-    metric: 'GMRT 50 m',
+    metric: 'USGS 2 m',
     specs: [
-      { k: 'Presets', v: '8 curated arenas' },
-      { k: 'Monterey', v: '3.2 km @ 36.77°N 121.98°W' },
+      { k: 'Buildings', v: 'Closed mesh with roof profiles' },
+      { k: 'Canyon Head', v: '1.4 km near Moss Landing' },
       { k: 'Flow', v: 'NOAA drifter seasons' },
       { k: 'Heightfield', v: 'Shared render + contact' },
     ],
@@ -196,7 +196,7 @@ export const ARCHITECTURE_NODES: ArchitectureNode[] = [
       { k: 'Policies', v: 'PPO · SAC · TD3 · BC/DAgger' },
       { k: 'Rewards', v: '8 profiles · 12-ep ramp' },
       { k: 'Datasets', v: 'JSONL · CSV · Parquet · NPZ' },
-      { k: 'Models', v: 'LeRobot ZIP · ONNX' },
+      { k: 'Export', v: 'ONNX deployment ZIP' },
     ],
   },
   {
@@ -245,12 +245,12 @@ export const ARCHITECTURE_ITEMS: ArchitectureItem[] = [
   {
     id: 'gis-rl',
     title: 'GIS & RL Export',
-    subtitle: 'Monterey GMRT · 4 RL algos',
+    subtitle: 'Measured seabed · 4 RL algorithms',
     specs: [
-      { k: 'Monterey', v: '3.2 km @ 36.77°N 121.98°W' },
-      { k: 'Bathymetry', v: '50 m GMRT + Terrarium' },
+      { k: 'Canyon Head', v: '1.4 km near Moss Landing' },
+      { k: 'Bathymetry', v: 'USGS 2 m + GMRT + Terrarium' },
       { k: 'Training', v: 'PPO · SAC · TD3 · BC / DAgger' },
-      { k: 'Export', v: 'JSONL · Parquet · NPZ · LeRobot · ONNX' },
+      { k: 'Export', v: 'Dataset files and ONNX deployment ZIP' },
     ],
   },
   {
@@ -289,7 +289,7 @@ brew install --cask lucialuka/dronelab/dronelab`,
       ? tag.trim().startsWith('v')
         ? tag.trim()
         : `v${tag.trim()}`
-      : 'v1.4.1'
+      : 'v1.4.2'
     return `curl -fsSL https://raw.githubusercontent.com/lucialuka/DroneLab/${safeTag}/scripts/install-macos.sh | /bin/bash`
   },
 } as const
