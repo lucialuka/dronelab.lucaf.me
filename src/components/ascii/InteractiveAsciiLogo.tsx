@@ -67,6 +67,32 @@ function mixRgb(
   return `rgb(${r}, ${g}, ${bl})`
 }
 
+const LIGHT_FG: Record<string, string> = {
+  '#FFFFFF': '#1c1916',
+  '#AAAAAA': '#5c564c',
+  '#555555': '#3d3932',
+  '#5555FF': '#3a46d6',
+}
+
+const LIGHT_BG: Record<string, string> = {
+  '#AAAAAA': '#d8d0c2',
+}
+
+function themedFg(cell: AsciiCell, theme: ThemeName): string {
+  if (theme !== 'light') return cell.fg
+  return LIGHT_FG[cell.fg.toUpperCase()] ?? cell.fg
+}
+
+function themedBg(cell: AsciiCell, theme: ThemeName): string | undefined {
+  if (!cell.bg) return undefined
+  if (theme !== 'light') return cell.bg
+  return LIGHT_BG[cell.bg.toUpperCase()] ?? cell.bg
+}
+
+function themedFgRgb(cell: AsciiCell, theme: ThemeName): [number, number, number] {
+  return hexToRgb(themedFg(cell, theme))
+}
+
 function mixRgbTuple(
   a: [number, number, number],
   b: [number, number, number],
@@ -205,8 +231,8 @@ export function InteractiveAsciiLogo({ theme, className }: InteractiveAsciiLogoP
       if (!el) return
       const cell = cellsByIndex[index]
       if (el.textContent !== cell.char) el.textContent = cell.char
-      el.style.color = cell.fg
-      el.style.backgroundColor = cell.bg ?? ''
+      el.style.color = themedFg(cell, theme)
+      el.style.backgroundColor = themedBg(cell, theme) ?? ''
       el.style.textShadow = ''
       dirtyFlags[index] = 0
     }
@@ -278,19 +304,21 @@ export function InteractiveAsciiLogo({ theme, className }: InteractiveAsciiLogoP
         } else if (falloff > 0.32) {
           targetColor = mixRgbTuple(COBALT_RGB, TERRACOTTA_RGB, (falloff - 0.32) / 0.36)
         } else {
-          targetColor = mixRgbTuple(cell.fgRgb, COBALT_RGB, falloff / 0.32)
+          targetColor = mixRgbTuple(themedFgRgb(cell, theme), COBALT_RGB, falloff / 0.32)
         }
 
         const fgMix = Math.min(1, strength * 1.45 + wave * falloff * 0.22 * intensity)
-        el.style.color = mixRgb(cell.fgRgb, targetColor, fgMix)
+        el.style.color = mixRgb(themedFgRgb(cell, theme), targetColor, fgMix)
 
-        if (cell.bgRgb) {
+        const themedBackground = themedBg(cell, theme)
+        const themedBackgroundRgb = themedBackground ? hexToRgb(themedBackground) : null
+        if (themedBackgroundRgb) {
           const bgAccent = falloff > 0.45 ? TERRACOTTA_RGB : COBALT_RGB
-          el.style.backgroundColor = mixRgb(cell.bgRgb, bgAccent, strength * 0.34)
+          el.style.backgroundColor = mixRgb(themedBackgroundRgb, bgAccent, strength * 0.34)
         } else if (!cell.isSpace && strength > 0.14) {
           el.style.backgroundColor = `rgba(85, 85, 255, ${(strength * 0.18).toFixed(3)})`
         } else {
-          el.style.backgroundColor = cell.bg ?? ''
+          el.style.backgroundColor = themedBackground ?? ''
         }
 
         if (!cell.isSpace && strength > 0.26) {
@@ -415,7 +443,7 @@ export function InteractiveAsciiLogo({ theme, className }: InteractiveAsciiLogoP
       reducedQuery.removeEventListener('change', onReducedChange)
       resetAll()
     }
-  }, [cellsByIndex])
+  }, [cellsByIndex, theme])
 
   const scaledW = Math.ceil(metrics.natW * metrics.scale)
   const scaledH = Math.ceil(metrics.natH * metrics.scale)
@@ -427,10 +455,10 @@ export function InteractiveAsciiLogo({ theme, className }: InteractiveAsciiLogoP
       data-cursor-x="0.50"
       data-cursor-y="0.50"
       className={cn(
-        'relative isolate w-full max-w-[960px] overflow-hidden rounded-[22px] bg-black px-3 py-4 sm:rounded-[26px] sm:px-6 sm:py-6 select-none',
+        'relative isolate w-full max-w-[960px] overflow-hidden rounded-[22px] px-3 py-4 sm:rounded-[26px] sm:px-6 sm:py-6 select-none',
         theme === 'dark'
-          ? 'border border-white/[0.12] shadow-[0_0_0_1px_rgba(255,255,255,0.03)_inset,0_24px_70px_rgba(0,0,0,0.75)]'
-          : 'border border-[#181613]/20 shadow-[0_20px_54px_rgba(24,22,19,0.18),0_2px_6px_rgba(24,22,19,0.1)]',
+          ? 'border border-white/[0.12] bg-black shadow-[0_0_0_1px_rgba(255,255,255,0.03)_inset,0_24px_70px_rgba(0,0,0,0.75)]'
+          : 'border border-[#181613]/12 bg-[#f7f2e8]/80 shadow-[0_12px_32px_rgba(24,22,19,0.08)]',
         className,
       )}
     >
@@ -444,7 +472,9 @@ export function InteractiveAsciiLogo({ theme, className }: InteractiveAsciiLogoP
       {/* Crisp minimal top specular hairline inside the obsidian frame */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-6 top-0 z-10 h-px bg-gradient-to-r from-transparent via-white/20 to-transparent"
+        className={`pointer-events-none absolute inset-x-6 top-0 z-10 h-px bg-gradient-to-r from-transparent to-transparent ${
+          theme === 'dark' ? 'via-white/20' : 'via-[#181613]/12'
+        }`}
       />
 
       {/* Centered, proportionally scaled stage preserving all 95 cols x 7 lines verbatim */}
@@ -481,8 +511,8 @@ export function InteractiveAsciiLogo({ theme, className }: InteractiveAsciiLogoP
                       cellRefs.current[flatIndex] = node
                     }}
                     style={{
-                      color: cell.fg,
-                      backgroundColor: cell.bg ?? undefined,
+                      color: themedFg(cell, theme),
+                      backgroundColor: themedBg(cell, theme),
                     }}
                   >
                     {cell.char}

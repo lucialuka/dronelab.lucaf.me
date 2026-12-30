@@ -195,26 +195,13 @@ export function CapabilitiesSection() {
     >
       <div className="mx-auto flex w-full max-w-6xl flex-col gap-10 sm:gap-12">
         {/* Compact header — zero intro paragraph */}
-        <div className="relative flex max-w-3xl flex-col gap-3">
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -inset-x-6 -inset-y-6 -z-10 rounded-[32px]"
-            style={{
-              background:
-                'radial-gradient(ellipse 84% 88% at 32% 45%, color-mix(in srgb, var(--color-canvas) 84%, transparent) 0%, color-mix(in srgb, var(--color-canvas) 48%, transparent) 60%, transparent 100%)',
-            }}
-          />
-          <div className="flex items-center gap-3">
-            <span className="inline-flex items-center rounded-full bg-[#a64a2a] px-3 py-1 font-sans text-[0.875rem] leading-none font-semibold text-[#faf6ed] dark:bg-[#d97757] dark:text-[#000000]">
-              Domains
-            </span>
-            <span className="font-sans text-[0.95rem] font-medium text-ink-secondary">
-              Air · Land · Ocean
-            </span>
-          </div>
+        <div className="flex max-w-3xl flex-col gap-3">
+          <p className="font-sans text-[0.95rem] font-medium text-ink-secondary">
+            Air · Land · Ocean
+          </p>
           <h2
             id="capabilities-heading"
-            className="font-serif text-[clamp(2.25rem,4.4vw,3.5rem)] leading-[1.06] font-normal tracking-[-0.025em] text-ink"
+            className="font-sans text-[clamp(2.1rem,4.2vw,3.25rem)] leading-[1.08] font-semibold tracking-[-0.03em] text-ink"
           >
             Air. Land. Ocean.
           </h2>
@@ -229,7 +216,7 @@ export function CapabilitiesSection() {
               className="group flex h-full flex-col gap-4 p-4 !text-ink sm:p-5"
             >
               {cap.imageSrc ? (
-                <div className="relative aspect-[16/9] w-full overflow-hidden rounded-2xl bg-black/90">
+                <div className="relative aspect-[16/9] w-full overflow-hidden rounded-2xl bg-[#08080a]">
                   <img
                     src={`${import.meta.env.BASE_URL}${cap.imageSrc}`}
                     alt={cap.title}
@@ -246,10 +233,10 @@ export function CapabilitiesSection() {
 
               <div className="flex flex-1 flex-col gap-2.5 px-1 pb-1">
                 <div className="flex flex-col gap-1">
-                  <h3 className="font-serif text-[1.4rem] leading-[1.2] font-normal">
+                  <h3 className="font-sans text-[1.25rem] leading-[1.2] font-semibold tracking-[-0.02em]">
                     {cap.title}
                   </h3>
-                  <p className="font-serif text-[1rem] leading-[1.45] opacity-85">
+                  <p className="font-sans text-[1rem] leading-[1.45] text-ink-secondary">
                     {cap.tagline}
                   </p>
                 </div>

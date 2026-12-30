@@ -51,7 +51,7 @@ export function FooterSection({
                   </g>
                 </svg>
               </span>
-              <span className="font-serif text-[1.45rem] leading-none font-normal tracking-[-0.02em] text-ink">
+              <span className="font-sans text-[1.25rem] leading-none font-semibold tracking-[-0.02em] text-ink">
                 DroneLab
               </span>
               <span className="font-sans text-[0.9rem] font-medium text-ink-muted">

@@ -2,12 +2,10 @@ import { useCallback, useEffect, useMemo, useState } from 'react'
 
 import {
   DroneLabBackdrop3D,
-  type SceneChapterId,
   type SceneControlsState,
 } from '@/components/background/DroneLabBackdrop3D'
 import { GlassStyles, GlassSurfaceProvider } from '@/components/liquid-glass'
 import { GlassToaster, toast } from '@/components/liquid-glass/glass-toast'
-import { SceneControlDock } from '@/components/navigation/SceneControlDock'
 import { TopNavBar } from '@/components/navigation/TopNavBar'
 import { ArchitectureSection } from '@/components/sections/ArchitectureSection'
 import { CapabilitiesSection } from '@/components/sections/CapabilitiesSection'
@@ -40,9 +38,7 @@ export function App() {
   const detectedArch = useMemo<ReleaseArch>(() => detectMacArch(), [])
 
   const [activeSection, setActiveSection] = useState<string>('overview')
-  const [sceneControls, setSceneControls] = useState<SceneControlsState>(INITIAL_SCENE_CONTROLS)
-  const [activeChapter, setActiveChapter] = useState<Exclude<SceneChapterId, 'auto'>>('airframe')
-  const [scrollProgress, setScrollProgress] = useState<number>(0)
+  const [sceneControls] = useState<SceneControlsState>(INITIAL_SCENE_CONTROLS)
 
   // Track visible chapter section via IntersectionObserver for TopNavBar highlighting.
   useEffect(() => {
@@ -109,14 +105,6 @@ export function App() {
     [detectedArch, release],
   )
 
-  const handleScrollChapterChange = useCallback(
-    (chapter: Exclude<SceneChapterId, 'auto'>, progress: number) => {
-      setActiveChapter(chapter)
-      setScrollProgress(progress)
-    },
-    [],
-  )
-
   return (
     <GlassSurfaceProvider surface="hybrid">
       <GlassStyles />
@@ -131,10 +119,11 @@ export function App() {
         </a>
 
         {/* Fixed full-viewport WebGL2 3D robotics backdrop */}
-        <DroneLabBackdrop3D
-          theme={theme}
-          controls={sceneControls}
-          onScrollChapterChange={handleScrollChapterChange}
+        <DroneLabBackdrop3D theme={theme} controls={sceneControls} />
+
+        <div
+          aria-hidden="true"
+          className="pointer-events-none fixed inset-0 z-[1] bg-[linear-gradient(90deg,rgba(243,238,227,0.88)_0%,rgba(243,238,227,0.55)_42%,rgba(243,238,227,0.12)_72%,transparent_100%)] dark:bg-[linear-gradient(90deg,rgba(0,0,0,0.82)_0%,rgba(0,0,0,0.48)_44%,rgba(0,0,0,0.12)_74%,transparent_100%)]"
         />
 
         {/* Floating Liquid Glass navigation bar */}
@@ -153,7 +142,6 @@ export function App() {
         <main id="main-content" className="relative z-10 w-full">
           <HeroSection
             theme={theme}
-            release={release}
             detectedArch={detectedArch}
             onDirectDownload={handleDirectDownload}
             onNavigateSection={handleNavigateSection}
@@ -173,14 +161,6 @@ export function App() {
           theme={theme}
           latestVersion={release.version}
           onToggleTheme={handleToggleTheme}
-        />
-
-        {/* Collapsible Generative-UI 3D scene inspector */}
-        <SceneControlDock
-          controls={sceneControls}
-          onChange={setSceneControls}
-          activeChapter={activeChapter}
-          scrollProgress={scrollProgress}
         />
       </div>
     </GlassSurfaceProvider>

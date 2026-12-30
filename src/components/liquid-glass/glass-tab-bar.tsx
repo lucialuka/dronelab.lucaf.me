@@ -443,7 +443,7 @@ function Bar<T extends string>({ items, value, surface, lens, tint, blur, optics
       ref={host}
       aria-label={label}
       data-glass-host=""
-      className="relative isolate flex h-[62px] w-full touch-pan-y rounded-full bg-white/70 text-neutral-900 ring-1 ring-black/10 backdrop-blur-md ring-inset select-none [-webkit-tap-highlight-color:transparent] dark:bg-neutral-900/70 dark:text-white dark:ring-white/15 data-[glass-tone=dark]:text-white data-[glass-tone=light]:text-neutral-900"
+      className="relative isolate flex h-[62px] w-full touch-pan-y rounded-full bg-[#faf6ed] text-neutral-900 ring-1 ring-black/12 ring-inset select-none [-webkit-tap-highlight-color:transparent] dark:bg-[#141416] dark:text-white dark:ring-white/16 data-[glass-tone=dark]:text-white data-[glass-tone=light]:text-neutral-900"
       style={{ padding: `4px ${ROW_IN}px` }}
     >
       {/* The glass layer must be the host's first child. */}

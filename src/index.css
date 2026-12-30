@@ -2,9 +2,9 @@
 @custom-variant dark (&:where(.dark, .dark *, [data-theme="dark"], [data-theme="dark"] *));
 
 @theme {
-  --font-serif: "Anthropic Serif", "Source Serif 4 Variable", "Source Serif 4", "Iowan Old Style", Georgia, serif;
-  --font-sans: "Anthropic Sans", "Hanken Grotesk Variable", -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
-  --font-mono: "JetBrains Mono Variable", "SF Mono", ui-monospace, Menlo, monospace;
+  --font-serif: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", system-ui, sans-serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "SF Mono", ui-monospace, Menlo, Monaco, Consolas, monospace;
 
   --color-canvas: #000000;
   --color-surface: #0a0a0c;
@@ -51,9 +51,9 @@
     min-height: 100vh;
     background-color: var(--color-canvas);
     color: var(--color-ink);
-    font-family: var(--font-serif);
-    font-size: 19px;
-    line-height: 1.6;
+    font-family: var(--font-sans);
+    font-size: 17px;
+    line-height: 1.47;
     overflow-x: hidden;
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
@@ -64,8 +64,8 @@
   h2,
   h3,
   h4 {
-    font-family: var(--font-serif);
-    letter-spacing: -0.02em;
+    font-family: var(--font-sans);
+    letter-spacing: -0.025em;
   }
 
   button,

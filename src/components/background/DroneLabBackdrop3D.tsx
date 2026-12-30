@@ -24,6 +24,7 @@ import {
   createAtmosphereMaterial,
   createBathymetryMaterial,
   createEarthMaterial,
+  createOceanMaterial,
   createRayMaterial,
   createRotorDiscMaterial,
 } from './shaders'
@@ -43,6 +44,7 @@ const DARK_BG = '#000000'
 const LIGHT_BG = '#f3eee3'
 const DARK_ACCENT = '#d97757'
 const LIGHT_ACCENT = '#b85532'
+const BACKDROP_MODEL_OPACITY = 0.34
 
 function assetUrl(relativePath: string): string {
   const base = import.meta.env.BASE_URL || '/'
@@ -684,12 +686,16 @@ export function DroneLabBackdrop3D({
     const lightAccentColor = new THREE.Color(LIGHT_ACCENT)
     scene.background =
       themeRef.current === 'light' ? lightBgColor.clone() : darkBgColor.clone()
+    scene.fog = new THREE.FogExp2(
+      themeRef.current === 'light' ? LIGHT_BG : DARK_BG,
+      0.016,
+    )
 
     const camera = new THREE.PerspectiveCamera(
       40,
       Math.max(window.innerWidth, 1) / Math.max(window.innerHeight, 1),
       0.1,
-      140,
+      180,
     )
 
     // Lighting rig tuned for carbon airframes against both pure black and warm beige paper
@@ -718,11 +724,28 @@ export function DroneLabBackdrop3D({
     const texturesToDispose: THREE.Texture[] = []
     let disposed = false
 
+    const oceanMat = createOceanMaterial()
+    shaderMaterials.push(oceanMat)
+    const oceanGeom = new THREE.PlaneGeometry(96, 96, 72, 72)
+    oceanGeom.rotateX(-Math.PI / 2)
+    const oceanMesh = new THREE.Mesh(oceanGeom, oceanMat)
+    oceanMesh.position.set(0, -2.45, 0)
+    oceanMesh.renderOrder = -6
+    scene.add(oceanMesh)
+
+    const ambientStars = buildStarfield(1400, 54)
+    ambientStars.renderOrder = -8
+    const ambientStarMat = ambientStars.material as THREE.PointsMaterial
+    ambientStarMat.fog = false
+    ambientStarMat.size = 0.16
+    scene.add(ambientStars)
+
     // =========================================================================
     // Chapter 1: Hero Airframe (holybro_x500_v2.glb + thrust discs + arch grid)
     // =========================================================================
     const airframeGroup = new THREE.Group()
-    airframeGroup.position.set(1.55, 0.25, 0)
+    airframeGroup.position.set(4.35, -0.35, -1.4)
+    airframeGroup.scale.setScalar(0.82)
     scene.add(airframeGroup)
 
     const heroTiltGroup = new THREE.Group()
@@ -1273,6 +1296,15 @@ export function DroneLabBackdrop3D({
     const applyThemePalette = (t: ThemeName) => {
       const isLight = t === 'light'
       scene.background = isLight ? lightBgColor : darkBgColor
+      if (scene.fog instanceof THREE.FogExp2) {
+        scene.fog.color.set(isLight ? LIGHT_BG : DARK_BG)
+        scene.fog.density = isLight ? 0.012 : 0.018
+      }
+      oceanMat.uniforms.uLightMode.value = isLight ? 1 : 0
+      oceanMat.uniforms.uOpacity.value = isLight ? 0.78 : 1
+      const ambientStarMat = ambientStars.material as THREE.PointsMaterial
+      ambientStarMat.color.set(isLight ? '#8a8174' : '#dce6f5')
+      ambientStarMat.opacity = isLight ? 0.28 : 0.78
       const accent = isLight ? lightAccentColor : darkAccentColor
 
       hemiLight.color.set(isLight ? '#fffaf0' : '#dce8fa')
@@ -1387,6 +1419,8 @@ export function DroneLabBackdrop3D({
       const weights = computeChapterWeights(currentProgress)
       const motionSpeed = Math.max(ctrl.rotorSpeed, 0)
       const effectiveT = prefersReducedMotion ? 0 : simTime
+      oceanMat.uniforms.uTime.value = effectiveT
+      ambientStars.rotation.y = effectiveT * 0.0035
 
       // Update global shader time / speed uniforms
       for (const mat of shaderMaterials) {
@@ -1404,9 +1438,9 @@ export function DroneLabBackdrop3D({
       if (airframeGroup.visible) {
         const demoDrift = smoothstep(0.06, 0.21, currentProgress)
         airframeGroup.position.set(
-          lerp(1.55, 3.35, demoDrift),
-          lerp(0.25, -1.05, demoDrift),
-          lerp(0.0, -0.8, demoDrift),
+          lerp(4.35, 5.05, demoDrift),
+          lerp(-0.35, -1.25, demoDrift),
+          lerp(-1.4, -1.9, demoDrift),
         )
         const airframeOpacity = weights.airframe * (1 - 0.55 * demoDrift)
         heroTiltGroup.position.y = Math.sin(effectiveT * 1.15) * 0.1
@@ -1418,10 +1452,10 @@ export function DroneLabBackdrop3D({
         altRingOuter.rotation.z = -effectiveT * 0.14
         rotorDiscGroup.visible = motionSpeed > 0.02 || prefersReducedMotion
         heroRaysGroup.visible = ctrl.rays
-        setGroupOpacity(airframeGroup, airframeOpacity, ctrl.wireframe, isLight, edgeOverlaySet)
+        setGroupOpacity(airframeGroup, airframeOpacity * BACKDROP_MODEL_OPACITY, ctrl.wireframe, isLight, edgeOverlaySet)
       }
       if (archGrid.visible) {
-        const gridWeight = Math.max(weights.airframe, weights.fleet * 0.45)
+        const gridWeight = Math.max(weights.airframe, weights.fleet * 0.45) * 0.55
         archGridMat.uniforms.uOpacity.value = gridWeight
         archGridMat.uniforms.uLightMode.value = isLight ? 1 : 0
       }
@@ -1444,7 +1478,7 @@ export function DroneLabBackdrop3D({
         })
         fleetArcsGroup.visible = ctrl.rays
         fleetRaysGroup.visible = ctrl.rays
-        setGroupOpacity(fleetGroup, weights.fleet, ctrl.wireframe, isLight, edgeOverlaySet)
+        setGroupOpacity(fleetGroup, weights.fleet * BACKDROP_MODEL_OPACITY, ctrl.wireframe, isLight, edgeOverlaySet)
       }
 
       // 3) Globe chapter motion
@@ -1453,7 +1487,7 @@ export function DroneLabBackdrop3D({
         globeSpinGroup.rotation.y = 0.56 + effectiveT * 0.085
         starPoints.rotation.y = -effectiveT * 0.015
         globeArcsGroup.visible = ctrl.rays
-        setGroupOpacity(globeGroup, weights.globe, ctrl.wireframe, isLight, edgeOverlaySet)
+        setGroupOpacity(globeGroup, weights.globe * 0.62, ctrl.wireframe, isLight, edgeOverlaySet)
         nightSkySphere.visible = !isLight
       }
 
@@ -1470,7 +1504,7 @@ export function DroneLabBackdrop3D({
           rovZ,
         )
         canyonRovHolder.rotation.y = effectiveT * 0.25 + Math.PI * 0.5
-        setGroupOpacity(seafloorGroup, weights.seafloor, ctrl.wireframe, isLight, edgeOverlaySet)
+        setGroupOpacity(seafloorGroup, weights.seafloor * 0.58, ctrl.wireframe, isLight, edgeOverlaySet)
       }
 
       // 5) RL Orbit chapter motion
@@ -1489,7 +1523,7 @@ export function DroneLabBackdrop3D({
           orbitGroup.position.z + pNext.z,
         )
         orbitGroup.rotation.y = Math.sin(effectiveT * 0.16) * 0.12 + smoothPointerX * 0.1
-        setGroupOpacity(orbitGroup, weights.orbit, ctrl.wireframe, isLight, edgeOverlaySet)
+        setGroupOpacity(orbitGroup, weights.orbit * BACKDROP_MODEL_OPACITY, ctrl.wireframe, isLight, edgeOverlaySet)
       }
 
       renderer.render(scene, camera)

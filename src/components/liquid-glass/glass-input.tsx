@@ -68,9 +68,9 @@ const OPTICS: GlassOptics = {
 
 // The look before the glass draws (first paint, and the permanent look without WebGL2).
 const fallback: Record<GlassMaterial, string> = {
-  // Text follows the glass's own tone once it draws, so it reads on any backdrop.
+  // Opaque surface with crisp hairline border (no backdrop-filter blur).
   clear:
-    'border border-black/10 bg-white/70 text-neutral-900 shadow-sm backdrop-blur-md dark:border-white/15 dark:bg-neutral-900/70 dark:text-white data-[glass-tone=dark]:text-white data-[glass-tone=light]:text-neutral-900',
+    'border border-black/14 bg-[#faf6ed] text-neutral-900 shadow-sm dark:border-white/18 dark:bg-[#141416] dark:text-white data-[glass-tone=dark]:text-white data-[glass-tone=light]:text-neutral-900',
   tinted: '',
 }
 
@@ -407,7 +407,7 @@ function ErrorPill({ content, leaving, className, onGone }: { content: ReactNode
   return (
     <span
       ref={el}
-      className={`[grid-area:1/1] rounded-full bg-[#CE2C3C1F] px-3.5 py-1.5 text-sm leading-5 tracking-[0.02em] whitespace-nowrap text-[#A12D39] backdrop-blur-[3px] dark:bg-[#FF5C6C29] dark:text-[#FFA3AC] ${className}`}
+      className={`[grid-area:1/1] rounded-full border border-[#A12D39]/25 bg-[#FDECEF] px-3.5 py-1.5 text-sm leading-5 tracking-[0.02em] whitespace-nowrap text-[#A12D39] dark:border-[#FFA3AC]/25 dark:bg-[#31171C] dark:text-[#FFA3AC] ${className}`}
     >
       {content}
     </span>

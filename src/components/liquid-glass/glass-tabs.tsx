@@ -45,7 +45,7 @@ export type GlassTabsProps<T extends string> = {
 const TRACK = { pointerLight: false }
 
 /** Over text the track covers what is behind it as GlassCard does, and the labels are a shade stronger. (Not a track in a colour of yours.) */
-const COVERED = '[[data-glass-over-text]&]:bg-neutral-100/90 [[data-glass-over-text]&]:backdrop-blur-[3px] dark:[[data-glass-over-text]&]:bg-neutral-900/90'
+const COVERED = '[[data-glass-over-text]&]:bg-[#faf6ed] dark:[[data-glass-over-text]&]:bg-[#141416]'
 const LABEL_OVER_TEXT = '[[data-glass-over-text]_&]:not-hover:text-neutral-600 dark:[[data-glass-over-text]_&]:not-hover:text-neutral-300'
 
 const sizes = {
@@ -89,7 +89,7 @@ export function GlassTabs<T extends string>({
       orientation={orientation}
       name={name}
       data-glass-host=""
-      className={`relative isolate inline-flex ${vertical ? 'flex-col items-stretch' : 'items-center'} gap-1 ${corners} ${frosted ? 'bg-white/70 backdrop-blur-md dark:bg-neutral-800/70' : `bg-black/[0.05] dark:bg-white/[0.08] ${/(^|\s)!?bg-/.test(className) ? '' : COVERED}`} p-1 ${className}`}
+      className={`relative isolate inline-flex ${vertical ? 'flex-col items-stretch' : 'items-center'} gap-1 ${corners} ${frosted ? 'border border-black/12 bg-[#faf6ed] dark:border-white/16 dark:bg-[#141416]' : `bg-[#ebe4d5] dark:bg-[#141416] ${/(^|\s)!?bg-/.test(className) ? '' : COVERED}`} p-1 ${className}`}
     >
       {/* The glass layer must be the host's first child. */}
       {frosted && <GlassLayer surface={glass} swell={false} optics={TRACK} />}

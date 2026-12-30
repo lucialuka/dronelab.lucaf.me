@@ -66,15 +66,53 @@ export interface MetricItem {
   value: string
   label: string
   detail: string
+  sourceLabel: string
+  sourceUrl: string
 }
 
 export const METRICS: MetricItem[] = [
-  { value: '105', label: 'Robots', detail: '58 families' },
-  { value: '36', label: '3D Meshes', detail: 'Meter-scale GLB' },
-  { value: '16', label: 'Marine', detail: '6 USV · 10 UUV' },
-  { value: '2 m', label: 'USGS Survey', detail: 'Monterey Canyon Head' },
-  { value: '4', label: 'RL Algos', detail: 'PPO · SAC · TD3 · BC' },
-  { value: '240 Hz', label: 'Physics', detail: '6-DoF RK4' },
+  {
+    value: '105',
+    label: 'Robots',
+    detail: '58 families',
+    sourceLabel: 'api/robots/catalog',
+    sourceUrl: 'https://dronelab-web.lucaf.me/api/robots/catalog',
+  },
+  {
+    value: '36',
+    label: '3D Meshes',
+    detail: 'Meter-scale GLB',
+    sourceLabel: 'robot_catalog.py',
+    sourceUrl: 'https://github.com/lucialuka/DroneLab/blob/main/backend/catalog/robot_catalog.py',
+  },
+  {
+    value: '16',
+    label: 'Marine',
+    detail: '6 USV · 10 UUV',
+    sourceLabel: 'docs/MARINE.md',
+    sourceUrl: 'https://github.com/lucialuka/DroneLab/blob/main/docs/MARINE.md',
+  },
+  {
+    value: '2 m',
+    label: 'USGS Survey',
+    detail: 'Monterey Canyon Head',
+    sourceLabel: 'docs/MARINE.md',
+    sourceUrl: 'https://github.com/lucialuka/DroneLab/blob/main/docs/MARINE.md',
+  },
+  {
+    value: '4',
+    label: 'RL Algos',
+    detail: 'PPO · SAC · TD3 · BC',
+    sourceLabel: 'trainer.py',
+    sourceUrl: 'https://github.com/lucialuka/DroneLab/blob/main/backend/rl/trainer.py',
+  },
+  {
+    value: '240 Hz',
+    label: 'Physics',
+    detail: '6-DoF RK4',
+    sourceLabel: 'ARCHITECTURE.md',
+    sourceUrl: 'https://github.com/lucialuka/DroneLab/blob/main/docs/ARCHITECTURE.md',
+  },
 ]
 
 export interface CapabilityItem {

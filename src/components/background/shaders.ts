@@ -459,3 +459,69 @@ export function createRayMaterial(colorHex: string): THREE.ShaderMaterial {
     `,
   })
 }
+
+/**
+ * Soft horizon ocean used as a receding backdrop plane.
+ */
+export function createOceanMaterial(): THREE.ShaderMaterial {
+  return new THREE.ShaderMaterial({
+    transparent: true,
+    depthWrite: false,
+    side: THREE.DoubleSide,
+    uniforms: {
+      uTime: { value: 0 },
+      uOpacity: { value: 1 },
+      uLightMode: { value: 0 },
+    },
+    vertexShader: /* glsl */ `
+      uniform float uTime;
+      varying vec2 vUv;
+      varying float vWave;
+      varying vec3 vWorldPos;
+
+      void main() {
+        vUv = uv;
+        vec3 pos = position;
+        float wave =
+          sin(pos.x * 0.18 + uTime * 0.55) * 0.18 +
+          sin(pos.z * 0.23 - uTime * 0.42) * 0.14 +
+          sin((pos.x + pos.z) * 0.11 + uTime * 0.28) * 0.1;
+        pos.y += wave;
+        vWave = wave;
+        vec4 worldPos = modelMatrix * vec4(pos, 1.0);
+        vWorldPos = worldPos.xyz;
+        gl_Position = projectionMatrix * viewMatrix * worldPos;
+      }
+    `,
+    fragmentShader: /* glsl */ `
+      uniform float uTime;
+      uniform float uOpacity;
+      uniform float uLightMode;
+      varying vec2 vUv;
+      varying float vWave;
+      varying vec3 vWorldPos;
+
+      void main() {
+        float dist = length(vWorldPos.xz);
+        float horizon = 1.0 - smoothstep(8.0, 38.0, dist);
+        float fresnel = pow(1.0 - abs(normalize(cameraPosition - vWorldPos).y), 1.6);
+        float sparkle = pow(max(0.0, sin(vWorldPos.x * 1.7 + uTime) * sin(vWorldPos.z * 1.3 - uTime * 0.8)), 12.0);
+
+        vec3 deepDark = vec3(0.03, 0.08, 0.14);
+        vec3 crestDark = vec3(0.12, 0.28, 0.42);
+        vec3 deepLight = vec3(0.55, 0.66, 0.72);
+        vec3 crestLight = vec3(0.78, 0.84, 0.86);
+
+        vec3 darkCol = mix(deepDark, crestDark, clamp(vWave * 1.8 + 0.45, 0.0, 1.0));
+        darkCol += vec3(0.55, 0.72, 0.88) * sparkle * 0.35;
+        vec3 lightCol = mix(deepLight, crestLight, clamp(vWave * 1.6 + 0.5, 0.0, 1.0));
+        lightCol += vec3(1.0) * sparkle * 0.12;
+
+        vec3 col = mix(darkCol, lightCol, uLightMode);
+        float alpha = (0.34 + fresnel * 0.32 + horizon * 0.22) * horizon * uOpacity;
+        alpha *= mix(1.0, 0.78, uLightMode);
+        gl_FragColor = vec4(col, clamp(alpha, 0.0, 0.72));
+      }
+    `,
+  })
+}

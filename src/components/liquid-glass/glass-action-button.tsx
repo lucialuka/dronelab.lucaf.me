@@ -131,9 +131,9 @@ const sizes = {
 const MERGED_SHIFT = 3
 
 const fallback: Record<GlassMaterial, string> = {
-  // Text follows the glass's own tone once it draws, so it reads on any backdrop.
+  // Opaque surface with crisp hairline border (no backdrop-filter blur).
   clear:
-    'border border-black/10 bg-white/60 text-neutral-900 shadow-sm backdrop-blur-md dark:border-white/15 dark:bg-white/10 dark:text-white data-[glass-tone=dark]:text-white data-[glass-tone=light]:text-neutral-900',
+    'border border-black/14 bg-[#faf6ed] text-neutral-900 shadow-sm dark:border-white/18 dark:bg-[#1a1a1e] dark:text-white data-[glass-tone=dark]:text-white data-[glass-tone=light]:text-neutral-900',
   tinted: '',
 }
 

@@ -16,26 +16,13 @@ export function ArchitectureSection() {
     >
       <div className="mx-auto flex w-full max-w-6xl flex-col gap-10 sm:gap-12">
         {/* Compact header — zero intro paragraph */}
-        <div className="relative flex max-w-3xl flex-col gap-3">
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -inset-x-6 -inset-y-6 -z-10 rounded-[32px]"
-            style={{
-              background:
-                'radial-gradient(ellipse 84% 88% at 32% 45%, color-mix(in srgb, var(--color-canvas) 84%, transparent) 0%, color-mix(in srgb, var(--color-canvas) 48%, transparent) 60%, transparent 100%)',
-            }}
-          />
-          <div className="flex items-center gap-3">
-            <span className="inline-flex items-center rounded-full bg-[#a64a2a] px-3 py-1 font-sans text-[0.875rem] leading-none font-semibold text-[#faf6ed] dark:bg-[#d97757] dark:text-[#000000]">
-              Engine
-            </span>
-            <span className="font-sans text-[0.95rem] font-medium text-ink-secondary">
-              6-DoF · GIS · RL
-            </span>
-          </div>
+        <div className="flex max-w-3xl flex-col gap-3">
+          <p className="font-sans text-[0.95rem] font-medium text-ink-secondary">
+            6-DoF · GIS · RL
+          </p>
           <h2
             id="architecture-heading"
-            className="font-serif text-[clamp(2.25rem,4.4vw,3.5rem)] leading-[1.06] font-normal tracking-[-0.025em] text-ink"
+            className="font-sans text-[clamp(2.1rem,4.2vw,3.25rem)] leading-[1.08] font-semibold tracking-[-0.03em] text-ink"
           >
             Physics to policy.
           </h2>
@@ -49,7 +36,7 @@ export function ArchitectureSection() {
           <GlassAccordion variant="tiles" collapsible>
             {ARCHITECTURE_ITEMS.map((item) => (
               <GlassAccordionItem key={item.id} value={item.id} className="py-2 !text-ink">
-                <GlassAccordionTrigger className="!py-4 !font-serif !text-[1.35rem] !leading-[1.25] !font-normal !no-underline hover:!opacity-90 sm:!text-[1.5rem]">
+                <GlassAccordionTrigger className="!py-4 !font-sans !text-[1.2rem] !leading-[1.25] !font-semibold !no-underline hover:!opacity-90 sm:!text-[1.3rem]">
                   <span className="flex flex-col items-start gap-1 pr-4">
                     <span>{item.title}</span>
                     <span className="font-mono text-[0.8125rem] font-medium opacity-75">

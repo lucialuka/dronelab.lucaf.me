@@ -45,27 +45,14 @@ export function DemoShowcaseSection() {
     >
       <div className="mx-auto flex w-full max-w-6xl flex-col gap-10 sm:gap-12">
         {/* Compact visual header */}
-        <div className="relative flex flex-col gap-5">
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -inset-x-6 -inset-y-6 -z-10 rounded-[32px]"
-            style={{
-              background:
-                'radial-gradient(ellipse 80% 85% at 28% 45%, color-mix(in srgb, var(--color-canvas) 84%, transparent) 0%, color-mix(in srgb, var(--color-canvas) 48%, transparent) 60%, transparent 100%)',
-            }}
-          />
+        <div className="flex flex-col gap-5">
           <div className="flex flex-col gap-3">
-            <div className="flex items-center gap-3">
-              <span className="inline-flex items-center rounded-full bg-[#a64a2a] px-3 py-1 font-sans text-[0.875rem] leading-none font-semibold text-[#faf6ed] dark:bg-[#d97757] dark:text-[#000000]">
-                3D
-              </span>
-              <span className="font-sans text-[0.95rem] font-medium text-ink-secondary">
-                Studio walkthrough
-              </span>
-            </div>
+            <p className="font-sans text-[0.95rem] font-medium text-ink-secondary">
+              Studio walkthrough
+            </p>
             <h2
               id="demo-heading"
-              className="font-serif text-[clamp(2.25rem,4.4vw,3.5rem)] leading-[1.06] font-normal tracking-[-0.025em] text-ink"
+              className="font-sans text-[clamp(2.1rem,4.2vw,3.25rem)] leading-[1.08] font-semibold tracking-[-0.03em] text-ink"
             >
               Studio in motion.
             </h2>
@@ -86,7 +73,7 @@ export function DemoShowcaseSection() {
         {/* Main 16:10 showcase stage + 6-tile thumbnail filmstrip */}
         <GlassCard live className="overflow-hidden p-3 !text-ink sm:p-5">
           <div className="flex flex-col gap-4 sm:gap-5">
-            <div className="group relative aspect-[16/10] w-full overflow-hidden rounded-[20px] bg-black/90">
+            <div className="group relative aspect-[16/10] w-full overflow-hidden rounded-[20px] bg-[#08080a]">
               <img
                 key={activeItem.id}
                 src={assetSrc}
@@ -118,16 +105,13 @@ export function DemoShowcaseSection() {
             {/* Single-line technical caption */}
             <div className="flex flex-col gap-1 px-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
               <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                <h3 className="font-serif text-[1.4rem] leading-[1.2] font-normal sm:text-[1.55rem]">
+                <h3 className="font-sans text-[1.3rem] leading-[1.2] font-semibold tracking-[-0.02em] sm:text-[1.45rem]">
                   {activeItem.title}
                 </h3>
-                <span className="font-mono text-[0.875rem] opacity-80">
+                <span className="font-sans text-[0.9rem] text-ink-secondary">
                   {activeItem.caption}
                 </span>
               </div>
-              <span className="shrink-0 font-mono text-[0.875rem] font-medium tabular-nums opacity-75">
-                {String(activeIndex + 1).padStart(2, '0')} / {String(SHOWCASE_ITEMS.length).padStart(2, '0')}
-              </span>
             </div>
 
             {/* 6-tile thumbnail filmstrip */}
@@ -150,7 +134,7 @@ export function DemoShowcaseSection() {
                     }`}
                   >
                     <div
-                      className={`relative aspect-[16/10] w-full overflow-hidden rounded-lg bg-black/90 transition-[box-shadow,transform] duration-200 ${
+                      className={`relative aspect-[16/10] w-full overflow-hidden rounded-lg bg-[#08080a] transition-[box-shadow,transform] duration-200 ${
                         isActive
                           ? 'ring-2 ring-accent ring-offset-2 ring-offset-transparent'
                           : 'border border-current/15 group-hover/thumb:scale-[1.02] motion-reduce:group-hover/thumb:scale-100'
@@ -198,7 +182,7 @@ export function DemoShowcaseSection() {
               </GlassDialogClose>
             </div>
 
-            <div className="min-h-0 overflow-hidden rounded-[20px] bg-black/90">
+            <div className="min-h-0 overflow-hidden rounded-[20px] bg-[#08080a]">
               <img
                 src={assetSrc}
                 alt={activeItem.alt}
@@ -230,27 +214,60 @@ export function DemoShowcaseSection() {
           </GlassDialogContent>
         </GlassDialog>
 
-        {/* Compact 6-metric strip */}
-        <div
-          aria-label="DroneLab platform numbers"
-          className="grid grid-cols-2 gap-3.5 sm:grid-cols-3 lg:grid-cols-6"
-        >
-          {METRICS.map((metric) => (
-            <GlassCard key={metric.label} live className="p-5 !text-ink">
-              <div className="flex flex-col gap-1.5">
-                <span className="font-serif text-[2.1rem] leading-none font-normal tracking-[-0.03em] tabular-nums sm:text-[2.45rem]">
-                  {metric.value}
-                </span>
-                <span className="font-sans text-[0.95rem] font-semibold">
-                  {metric.label}
-                </span>
-                <span className="font-mono text-[0.8125rem] leading-tight opacity-78">
-                  {metric.detail}
-                </span>
+        {/* Source-linked specification index (replaces oversized stat cards) */}
+        <GlassCard live className="overflow-hidden p-5 !text-ink sm:p-6">
+          <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2 border-b border-current/12 pb-3">
+            <h3 className="font-sans text-[0.875rem] font-semibold tracking-[-0.01em]">
+              Verified specification index
+            </h3>
+            <span className="font-mono text-[0.8125rem] opacity-75">
+              Each value links to source code, docs, or live API
+            </span>
+          </div>
+          <dl
+            aria-label="DroneLab verified specifications"
+            className="grid grid-cols-1 gap-x-6 gap-y-5 sm:grid-cols-2 lg:grid-cols-3"
+          >
+            {METRICS.map((metric, idx) => {
+              const smColStart = idx % 2 === 0
+              const lgColStart = idx % 3 === 0
+              const borderClasses = [
+                'border-b border-current/10 pb-3',
+                idx >= METRICS.length - 1 ? 'border-b-0 pb-0' : '',
+                idx >= METRICS.length - 2 ? 'sm:border-b-0 sm:pb-0' : '',
+                idx >= METRICS.length - 3 ? 'lg:border-b-0 lg:pb-0' : '',
+                smColStart ? 'sm:border-l-0 sm:pl-0' : 'sm:border-l sm:pl-4',
+                lgColStart ? 'lg:border-l-0 lg:pl-0' : 'lg:border-l lg:pl-4',
+              ].join(' ')
+              return (
+              <div
+                key={metric.label}
+                className={`flex flex-col gap-1 ${borderClasses}`}
+              >
+                <dt className="flex flex-wrap items-baseline justify-between gap-2">
+                  <span className="font-sans text-[0.92rem] font-semibold">
+                    {metric.label}
+                  </span>
+                  <span className="font-mono text-[1rem] font-medium tabular-nums text-accent">
+                    {metric.value}
+                  </span>
+                </dt>
+                <dd className="flex flex-wrap items-baseline justify-between gap-2 font-mono text-[0.8125rem] leading-snug opacity-80">
+                  <span>{metric.detail}</span>
+                  <a
+                    href={metric.sourceUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="underline decoration-current/35 underline-offset-4 transition-opacity hover:opacity-100 hover:decoration-current"
+                  >
+                    {metric.sourceLabel} ↗
+                  </a>
+                </dd>
               </div>
-            </GlassCard>
-          ))}
-        </div>
+              )
+            })}
+          </dl>
+        </GlassCard>
       </div>
     </section>
   )

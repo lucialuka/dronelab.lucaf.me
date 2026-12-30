@@ -86,8 +86,9 @@ export function TopNavBar({
     <header className="pointer-events-none fixed inset-x-3 top-3 z-40 mx-auto max-w-6xl">
       <nav
         aria-label="Primary navigation"
-        className="flex h-10 items-center justify-between gap-2"
+        className="flex flex-col gap-2"
       >
+      <div className="flex h-10 items-center justify-between gap-2">
         {/* Leading brand + compact version badge */}
         <div className="pointer-events-auto flex h-10 shrink-0 items-center gap-2">
           <a
@@ -96,11 +97,11 @@ export function TopNavBar({
               e.preventDefault()
               onNavigateSection('overview')
             }}
-            className="inline-flex h-10 shrink-0 items-center gap-2 rounded-full border border-black/10 bg-[#faf6ed]/78 px-3 sm:px-4 text-ink shadow-sm backdrop-blur-md transition-colors hover:bg-[#faf6ed]/92 focus-visible:ring-2 focus-visible:ring-accent dark:border-white/15 dark:bg-[#141416]/76 dark:text-white dark:hover:bg-[#1c1c20]/90"
+            className="inline-flex h-10 shrink-0 items-center gap-2 rounded-full border border-black/14 bg-[#faf6ed] px-3 sm:px-4 text-ink shadow-sm transition-colors hover:border-black/28 focus-visible:ring-2 focus-visible:ring-accent dark:border-white/18 dark:bg-[#141416] dark:text-white dark:hover:border-white/30"
             aria-label="DroneLab Home"
           >
             <DroneLabMark className="size-4 shrink-0" />
-            <span className="font-editorial text-[1.02rem] font-semibold leading-none tracking-[-0.02em] sm:text-[1.08rem]">
+            <span className="font-sans text-[0.98rem] font-semibold leading-none tracking-[-0.02em] sm:text-[1.02rem]">
               DroneLab
             </span>
           </a>
@@ -113,7 +114,7 @@ export function TopNavBar({
         </div>
 
         {/* Center floating travelling-lens section navigation (40px exact height matches md buttons) */}
-        <div className="pointer-events-auto hidden lg:flex items-center">
+        <div className="pointer-events-auto hidden md:flex items-center">
           <GlassTabs<NavSectionId>
             aria-label="Page sections"
             size="md"
@@ -176,6 +177,18 @@ export function TopNavBar({
           >
             Download
           </GlassButton>
+        </div>
+      </div>
+
+        <div className="pointer-events-auto md:hidden overflow-x-auto pb-0.5">
+          <GlassTabs<NavSectionId>
+            aria-label="Page sections"
+            size="md"
+            value={selectedNav}
+            onValueChange={onNavigateSection}
+            options={NAV_OPTIONS}
+            className="font-ui"
+          />
         </div>
       </nav>
     </header>
