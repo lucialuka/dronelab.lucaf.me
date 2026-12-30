@@ -43,7 +43,8 @@ interface CachedReleaseEntry {
 const RELEASE_API_URL = 'https://api.github.com/repos/lucialuka/DroneLab/releases/latest'
 const RELEASES_BASE_URL = 'https://github.com/lucialuka/DroneLab/releases'
 const CACHE_TTL_MS = 15 * 60 * 1000
-const FALLBACK_VERSION = typeof __DRONELAB_VERSION__ === 'string' && __DRONELAB_VERSION__ ? __DRONELAB_VERSION__ : '1.4.2'
+// Keep offline downloads on the last verified public Mac release.
+const FALLBACK_VERSION = '1.4.2'
 const FALLBACK_TAG = `v${FALLBACK_VERSION.replace(/^v/, '')}`
 const CACHE_KEY = `dronelab.latestRelease.${FALLBACK_TAG}`
 
